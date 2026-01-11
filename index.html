@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FAQ Penjualan Emas Antam</title>
+  <style>
+    /* ====== Design Tokens ====== */
+    :root{
+      --gold-1:#d4af37;
+      --gold-2:#f5d26a;
+      --gold-3:#b68c1a;
+      --bg:#f8f8f9;
+      --text:#2b2b2b;
+      --muted:#6c6c6c;
+      --card:#ffffff;
+      --shadow: 0 8px 26px rgba(0,0,0,.06);
+      --radius: 16px;
+      --space: 16px;
+    }
+
+    /* ====== Reset ringan & mobile-first ====== */
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 50% -200px, #fff 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height:1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      padding-bottom: 80px; /* ruang untuk sticky bar */
+    }
+
+    /* ====== Header dengan animasi emas ====== */
+    header{
+      position: relative;
+      overflow: hidden;
+      padding: 28px var(--space);
+      text-align: center;
+      color: #151515;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-1) 50%, var(--gold-3));
+    }
+    header::before{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,.35) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: shimmer 7s infinite;
+    }
+    @keyframes shimmer{
+      0%{transform: translateX(-120%)}
+      50%{transform: translateX(120%)}
+      100%{transform: translateX(120%)}
+    }
+    header::after{
+      content:"";
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(rgba(255,255,255,.28) 0 2px, transparent 2px),
+        radial-gradient(rgba(255,255,255,.18) 0 1.5px, transparent 1.5px);
+      background-size: 130px 130px, 200px 200px;
+      background-position: 0 0, 60px 40px;
+      opacity:.4;
+      animation: twinkle 10s linear infinite;
+    }
+    @keyframes twinkle{
+      0%{background-position: 0 0, 60px 40px}
+      50%{background-position: 40px 20px, 80px 60px}
+      100%{background-position: 0 0, 60px 40px}
+    }
+    header h1{
+      margin:0;
+      font-weight:800;
+      font-size: 1.35rem;
+      letter-spacing:.2px;
+      text-shadow: 0 1px 0 rgba(255,255,255,.6);
+    }
+
+    /* ====== Kontainer ====== */
+    .container{
+      max-width: 980px;
+      margin: -18px auto 40px;
+      padding: 0 var(--space);
+    }
+
+    /* ====== Kartu seksi FAQ ====== */
+    .faq-section{
+      margin: 14px auto;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,.18);
+    }
+    .faq-section::before{
+      content:"";
+      position:absolute; left:-10%; top:-30%;
+      width:120%; height:60%;
+      background: linear-gradient(180deg, rgba(255,255,255,.55), transparent);
+      transform: rotate(2deg);
+      pointer-events:none;
+    }
+    h2{
+      color: #1f1f1f;
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      display:flex; align-items:center; gap:8px;
+    }
+    h2::after{
+      content:"";
+      flex:1; height:1px; margin-left:10px;
+      background: linear-gradient(90deg, rgba(212,175,55,.35), transparent);
+    }
+    .subtitle{
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size:.92rem;
+    }
+
+    /* ====== Badge emas ====== */
+    .gold-badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 6px 10px;
+      border-radius:999px;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-1));
+      color:#1a1a1a;
+      font-weight:700;
+      box-shadow: 0 6px 16px rgba(212,175,55,.26);
+      margin-bottom: 8px;
+      font-size:.9rem;
+    }
+    .gold-dot{
+      width:10px; height:10px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff 0%, #fef4d0 35%, #d4af37 60%, #b68c1a 100%);
+      box-shadow: 0 0 8px rgba(245,210,106,.8);
+      animation: pulse 2.6s infinite;
+    }
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+    /* ====== Accordion ====== */
+    .accordion{
+      border:1px solid #eee;
+      border-radius:12px;
+      margin: 10px 0;
+      overflow:hidden;
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .accordion:hover{ box-shadow: 0 6px 18px rgba(0,0,0,.05); transform: translateY(-1px); }
+    .accordion-header{
+      background: #fafafa;
+      cursor: pointer;
+      padding: 16px;
+      font-weight: 700;
+      display:flex; align-items:center; gap:10px;
+      color:#1e1e1e;
+      outline:none;
+      min-height: 48px; /* touch target */
+    }
+    .accordion-header:focus-visible{
+      box-shadow: 0 0 0 3px rgba(212,175,55,.35) inset;
+    }
+    .accordion-header .chev{
+      margin-left:auto;
+      transition: transform .2s ease;
+      color: var(--gold-3);
+      font-size: 1.1rem;
+    }
+    .accordion.active .accordion-header .chev{ transform: rotate(180deg); }
+    .accordion-content{
+      display:none;
+      padding: 14px 16px 16px;
+      border-top:1px solid #eee;
+      background: #fff;
+      color:#333;
+      font-size: .95rem;
+    }
+    .accordion.active .accordion-content{
+      display:block;
+      animation: fadeIn .2s ease;
+    }
+    @keyframes fadeIn{from{opacity:0; transform: translateY(-3px)}to{opacity:1; transform: translateY(0)}}
+
+    /* ====== Ordered List dengan spasi antar nomor ====== */
+    .steps{ margin: 8px 0 0; padding-left: 1.25rem; }
+    .steps li{ margin-bottom: 10px; }
+    .steps li:last-child{ margin-bottom: 0; }
+
+    /* ====== Sticky CTA Bar (mobile) ====== */
+    .sticky-cta{
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 999;
+      backdrop-filter: saturate(140%) blur(4px);
+      background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.95));
+      border-top: 1px solid #eee;
+      padding: 10px var(--space);
+      display:flex; gap: 10px;
+      align-items:center; justify-content: space-between;
+      safe-area-inset-bottom: env(safe-area-inset-bottom);
+    }
+    .cta-btn{
+      flex: 1;
+      appearance:none; border:none; cursor:pointer;
+      padding: 14px; border-radius: 12px; font-weight: 800;
+      transition: transform .15s ease, box-shadow .15s ease;
+      min-height: 48px; /* touch target */
+    }
+    .cta-btn.whatsapp{
+      background: #25D366; color:#053b17;
+      box-shadow: 0 10px 20px rgba(37,211,102,.22);
+    }
+    .cta-btn.whatsapp:hover{ transform: translateY(-1px); }
+    .cta-btn.secondary{
+      background: #fff; color:#1a1a1a; border:1px solid #ddd;
+    }
+    .cta-btn.secondary:hover{ transform: translateY(-1px); }
+
+    /* ====== Desktop Enhancements ====== */
+    @media (min-width:768px){
+      header{ padding: 40px var(--space); }
+      header h1{ font-size: 1.8rem; }
+      .faq-section{ padding: 22px; }
+      .accordion-header{ padding: 18px; }
+      .accordion-content{ padding: 16px 18px 20px; font-size: 1rem; }
+      .sticky-cta{ display:none; } /* di desktop, CTA bar tidak perlu sticky */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FAQ Penjualan Emas Antam</h1>
+  </header>
+
+  <div class="container">
+    <!-- ====== Prosedur Pembelian ====== -->
+    <div class="faq-section">
+      <div class="gold-badge">
+        <span class="gold-dot"></span>
+        Prosedur Pembelian
+      </div>
+      <h2>Prosedur Pembelian</h2>
+      <p class="subtitle">Informasi lengkap terkait proses booking dan pembayaran.</p>
+
+      <!-- Booking Slot: sudah rapi dengan list bernomor -->
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Bagaimana cara booking slot pembelian?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          <ol class="steps">
+            <li>Pembeli akan diinformasikan terkait slot hari yang masih kosong untuk dilakukan pemesanan.</li>
+            <li>Pembeli dapat mengirimkan DP sebesar fee jastip atau full payment untuk booking slot.</li>
+            <li>Pembeli menyiapkan seluruh dana (full payment) sesuai simulasi harga emas berdasarkan harga H‑1 sebelum pemesanan pada saat hari H. Harga saat hari H bisa berbeda dengan simulasi karena perubahan harga emas.</li>
+            <li>Pembeli standby pukul 08.00–09.00 WIB. Informasi berhasil/tidaknya akan disampaikan pada periode tersebut.</li>
+            <li>Apabila pembelian berhasil, pembeli segera melakukan full payment.</li>
+            <li>Peluang keberhasilan pembelian sekitar 80%.</li>
+            <li>Jika pembelian gagal, pembeli dapat memilih dicoba kembali pada hari berikutnya atau pengembalian DP penuh (tanpa potongan).</li>
+            <li>Proses pencetakan fisik emas memerlukan waktu sekitar ±20 hari. Informasi pengambilan akan diberikan setelah emas siap diambil.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Apakah harga emas saat H sama dengan simulasi?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Harga saat hari H bisa berbeda dengan simulasi karena adanya perubahan harga emas.
+          Selisih kekurangan atau kelebihan akan dikonfirmasi setelah proses war pembelian di Antam.
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Kapan saya mendapat informasi keberhasilan pembelian?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Pembeli harus standby pukul 08.00–09.00 WIB. Informasi keberhasilan akan disampaikan pada periode tersebut.
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Bagaimana jika pembelian gagal?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Pembeli dapat memilih untuk mencoba kembali esok hari atau menerima pengembalian dana DP penuh tanpa potongan.
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== Pengambilan Fisik ====== -->
+    <div class="faq-section">
+      <div class="gold-badge">
+        <span class="gold-dot"></span>
+        Pengambilan Fisik
+      </div>
+      <h2>Pengambilan Fisik</h2>
+      <p class="subtitle">Informasi pengambilan, pengiriman, dan keamanan paket.</p>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Bagaimana cara mengambil emas yang sudah dicetak?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Emas dapat diambil langsung (COD) atau dikirim. <strong>Lokasi COD hanya tersedia di Jakarta Selatan.</strong>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Apakah harga sudah termasuk ongkos kirim?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Belum. Biaya pengiriman ditanggung pembeli.
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Apakah ada jaminan saat pengiriman?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Sebelum pengiriman, <strong>video proses pengemasan akan dikirimkan kepada pembeli</strong>. Setelah paket diserahkan ke jasa ekspedisi, <strong>tanggung jawab beralih ke pihak ekspedisi</strong>. Disarankan menggunakan jasa ekspedisi yang menyediakan <strong>asuransi khusus untuk pengiriman emas</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== Pertanyaan Umum ====== -->
+    <div class="faq-section">
+      <div class="gold-badge">
+        <span class="gold-dot"></span>
+        Pertanyaan Umum
+      </div>
+      <h2>Pertanyaan Umum</h2>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Kapan tahun cetakan emas Antam?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Cetakan tahun 2026.
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Apakah tersedia kwitansi pembelian dari Antam?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Ada, namun tidak dikirimkan langsung karena memuat <em>data pribadi penjual</em>. Jika diperlukan, kwitansi dapat difoto dengan bagian data pribadi yang diburamkan.
+        </div>
+      </div>
+
+      <div class="accordion">
+        <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+          Apakah kwitansi memengaruhi harga buyback?
+          <span class="chev">▾</span>
+        </div>
+        <div class="accordion-content">
+          Tidak. Buyback di Antam hanya memerlukan <strong>barcode pada fisik emas</strong>. Barcode dapat dicek melalui aplikasi <strong>Certieye by Antam</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Sticky CTA untuk Mobile ====== -->
+  <div class="sticky-cta" aria-label="Tombol cepat">
+    <button class="cta-btn whatsapp" onclick="window.open('https://wa.me/62812XXXXXXX?text=Halo%20saya%20ingin%20booking%20slot%20pembelian%20emas','_blank')" aria-label="Chat WhatsApp">
+      Chat WhatsApp
+    </button>
+    <button class="cta-btn secondary" onclick="alert('Syarat & Ketentuan singkat:\\n- DP: Fee jastip/full payment\\n- Harga mengikuti update saat hari H\\n- Cetak ±20 hari\\n- Pengambilan: COD Jaksel / Kirim (asuransi disarankan)')" aria-label="Lihat Syarat & Ketentuan">
+      S&K
+    </button>
+  </div>
+
+  <footer style="text-align:center; padding: 18px; color:#fff; background: linear-gradient(180deg, #2b2b2b, #1e1e1e);">
+    <p style="margin:0">&copy; 2026 Penjualan Emas Antam</p>
+  </footer>
+
+  <script>
+    // Accordion: hanya satu terbuka + aksesibilitas keyboard
+    const accordions = document.querySelectorAll('.accordion');
+
+    accordions.forEach(acc => {
+      const header = acc.querySelector('.accordion-header');
+      header.addEventListener('click', () => toggleAccordion(acc));
+      header.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleAccordion(acc);
+        }
+      });
+    });
+
+    function toggleAccordion(current){
+      accordions.forEach(other => {
+        const btn = other.querySelector('.accordion-header');
+        if (other !== current){
+          other.classList.remove('active');
+          btn.setAttribute('aria-expanded','false');
+        }
+      });
+      const currBtn = current.querySelector('.accordion-header');
+      const willOpen = !current.classList.contains('active');
+      current.classList.toggle('active');
+      currBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      // Scroll heading ke tengah layar saat dibuka (nyaman di mobile)
+      if (willOpen) {
+        current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+</body>
+</html>
